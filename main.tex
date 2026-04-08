@@ -1,0 +1,214 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Analyse de Besoin Professionnelle \\ Application Web de Gestion Bancaire}
+\author{NDOLENODJI MATHURIN \& GUEZIMON DIPSON}
+\date{Mini-projet universitaire 2025--2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\chapter{Synthèse exécutive}
+Le projet consiste à concevoir et développer une application web de gestion bancaire permettant à une
+banque de moderniser la gestion des comptes clients. L'application doit offrir aux clients un espace
+sécurisé pour consulter leur solde, effectuer des transferts internes, visualiser l'historique de leurs
+transactions et recevoir des notifications lors des opérations de crédit.
+
+L'administrateur bancaire doit disposer d'un tableau de bord centralisé lui permettant de superviser
+l'ensemble des comptes, de gérer leur cycle de vie et d'analyser l'activité globale de la banque. Le système
+attendu doit être fiable, sécurisé, évolutif et structuré selon une architecture web moderne.
+
+\chapter{Contexte et problématique}
+Le besoin exprimé s'inscrit dans une logique de transformation numérique des services bancaires. La
+banque souhaite remplacer une gestion potentiellement manuelle ou fragmentée par une plateforme
+centralisée, accessible et sécurisée.
+
+La problématique centrale est la suivante : comment mettre à disposition une application bancaire web
+qui facilite les opérations courantes du client tout en donnant à l'administrateur un fort niveau de
+contrôle, de traçabilité et de pilotage ?
+
+\chapter{Objectifs du projet}
+\section{Objectif général}
+Développer une application web bancaire sécurisée permettant la gestion des comptes clients, des
+transferts d'argent, des notifications et de la supervision administrative à travers un dashboard complet.
+
+\section{Objectifs spécifiques}
+\begin{itemize}
+\item Permettre la création et la gestion des comptes clients par l'administrateur.
+\item Permettre au client authentifié de consulter son solde en temps réel.
+\item Permettre les transferts d'argent entre comptes de la même banque.
+\item Conserver l'historique détaillé des transactions.
+\item Notifier les clients lors des opérations de crédit.
+\item Fournir un dashboard d'administration avec indicateurs et statistiques.
+\item Sécuriser l'accès au système via rôles, authentification et JWT.
+\end{itemize}
+
+\chapter{Parties prenantes}
+\section{Acteurs principaux}
+\begin{itemize}
+\item Client bancaire : consulte son solde, effectue des transferts, accède à son historique et à ses notifications.
+\item Administrateur bancaire : crée et gère les comptes, supervise l'activité, analyse les transactions et pilote le système.
+\end{itemize}
+
+\section{Acteurs secondaires}
+\begin{itemize}
+\item Système de notification : informe le client lors d'un crédit ou d'une opération importante.
+\item Base de données : stocke les utilisateurs, comptes, transactions et notifications.
+\item API backend : assure l'échange sécurisé entre le frontend Angular et les services métiers Spring Boot.
+\end{itemize}
+
+\chapter{Périmètre fonctionnel}
+\section{Fonctionnalités incluses}
+\begin{itemize}
+\item Gestion des comptes clients
+\item Authentification et gestion des rôles
+\item Consultation du solde
+\item Transfert d'argent interne
+\item Historique des transactions
+\item Notifications de crédit
+\item Dashboard administrateur
+\item APIs RESTful
+\item Interface web Angular responsive
+\end{itemize}
+
+\section{Hors périmètre initial}
+\begin{itemize}
+\item Virements interbancaires
+\item Gestion des cartes bancaires
+\item Prêts et crédits financiers complexes
+\item Application mobile native
+\item Gestion multi-devises
+\item KYC avancé et conformité réglementaire complète
+\end{itemize}
+
+\chapter{Analyse détaillée des besoins fonctionnels}
+\section{Gestion des comptes clients}
+\begin{itemize}
+\item Création d'un client et d'un compte associé
+\item Validation des données saisies
+\item Initialisation du solde
+\item Modification des informations du compte
+\item Recherche d'un compte par nom, email ou solde
+\item Suspension, réactivation ou suppression logique du compte
+\end{itemize}
+
+\section{Consultation du solde}
+Le client doit pouvoir consulter son solde en temps réel depuis son espace personnel après
+authentification. L'accès doit être strictement limité à ses propres informations.
+
+\section{Transfert d'argent}
+\begin{itemize}
+\item Montant strictement positif
+\item Vérification du statut actif des comptes source et destination
+\item Refus automatique si le solde est insuffisant
+\item Débit et crédit dans une même transaction technique
+\item Enregistrement de la transaction dans l'historique
+\end{itemize}
+
+\section{Historique des transactions}
+Chaque opération doit être tracée en base de données avec date, montant, type, statut et comptes
+concernés. Le client doit disposer d'une vue claire, paginée et triable de son historique.
+
+\section{Notifications de crédit}
+Lorsqu'un compte reçoit un crédit, une notification doit être générée. Pour une première version, la
+notification in-app est suffisante ; l'envoi email peut être prévu comme extension.
+
+\section{Dashboard administrateur}
+\begin{itemize}
+\item Nombre de comptes actifs
+\item Montant total des soldes
+\item Transactions récentes
+\item Recherche et filtrage des comptes
+\item Statistiques et graphiques d'évolution des transactions
+\item Actions administratives sur les comptes
+\end{itemize}
+
+\section{Authentification et sécurité}
+Le système doit intégrer une authentification sécurisée avec Spring Security, une gestion des rôles
+ADMIN/USER et une protection des APIs par JWT avec expiration de jeton.
+
+\section{API RESTful}
+Les services backend doivent être exposés sous forme d'APIs REST documentées, cohérentes et
+consommables par Angular via HttpClient.
+
+\section{Interface front-end Angular}
+L'interface doit être ergonomique, réactive, responsive et clairement séparée entre l'espace client et
+l'espace administrateur.
+
+\chapter{Modèle métier recommandé}
+\section{Entités principales}
+\begin{itemize}
+\item Utilisateur : id, nom, prénom, email, mot de passe, rôle, statut
+\item Compte : id, numéro de compte, type, solde, date de création, statut, utilisateur associé
+\item Transaction : id, référence, type, montant, frais, date, statut, compte source, compte destination
+\item Notification : id, message, type, date d'envoi, statut de lecture, utilisateur associé
+\end{itemize}
+
+\chapter{Cas d'utilisation principaux}
+\section{Côté client}
+\begin{itemize}
+\item Se connecter
+\item Consulter son solde
+\item Modifier certaines informations de profil
+\item Effectuer un transfert
+\item Consulter l'historique des transactions
+\item Consulter ses notifications
+\end{itemize}
+
+\section{Côté administrateur}
+\begin{itemize}
+\item Se connecter
+\item Créer un compte client
+\item Modifier les informations d'un client
+\item Rechercher un compte
+\item Suspendre, réactiver ou supprimer un compte
+\item Visualiser les statistiques et transactions récentes
+\end{itemize}
+
+\chapter{Plan de réalisation indicatif}
+\begin{itemize}
+\item Semaine 1 : analyse détaillée, modélisation UML, conception de la base de données.
+\item Semaine 2 : mise en place de l'authentification et gestion des comptes.
+\item Semaine 3 : développement des transferts et de l'historique.
+\item Semaine 4 : dashboard administrateur, filtres et statistiques.
+\item Semaine 5 : notifications, tests, correction des anomalies.
+\item Semaine 6 : documentation technique, manuel utilisateur et finalisation.
+\end{itemize}
+
+\chapter{Livrables attendus}
+\begin{itemize}
+\item Code source complet de l'application
+\item Documentation technique de l'architecture et des choix technologiques
+\item Manuel utilisateur pour l'administrateur et les clients
+\item Script SQL d'initialisation de la base
+\item Diagrammes UML principaux
+\item Collection des endpoints API ou documentation Swagger
+\end{itemize}
+
+\chapter{Conclusion}
+Ce mini-projet présente un besoin métier clair et pertinent, avec une portée pédagogique forte. Il permet
+de mobiliser des compétences en analyse fonctionnelle, conception logicielle, développement full stack,
+sécurité et modélisation métier
+\chapter{Conclusion}
+Ce mini-projet présente un besoin métier clair et pertinent, avec une portée pédagogique forte. Il permet
+de mobiliser des compétences en analyse fonctionnelle, conception logicielle, développement full stack,
+sécurité et modélisation métier.
+
+D'un point de vue professionnel, le projet est cohérent et faisable. Sa réussite dépendra principalement de
+la précision des règles de gestion, de la robustesse de la sécurité, de la fiabilité des transferts et de la
+qualité de l'expérience utilisateur.
+
+Référence source : Cahier des charges mini_projet.pdf fourni par NDOLENODJI MATHURIN \& GUEZIMON DIPSON.
+
+\end{document}
